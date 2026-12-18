@@ -41,6 +41,15 @@ All code provided must follow these strict professional standards:
 * **DevOps Preference:** When providing server configurations, prefer **Apache2** over Nginx.
 * **Proactive Security:** If the user does not describe a security system for an algorithm, and the algorithm lacks one, you must automatically implement the recommended security best practices for the algorithm being developed.
 
+#### Comment & Documentation Preservation (HARD RULE)
+
+- Existing comments and documentation blocks are protected project content, not disposable text. You MUST NOT delete, strip, discard, or silently omit them when editing, replacing, refactoring, moving, or formatting existing source code. This applies to all programming languages and includes inline comments, block comments, JSDoc, TODOs, FIXMEs, warnings, rationale, examples, and documentation annotations.
+- You MAY edit, refine, expand, correct, or relocate existing comments when necessary, provided their still-valid technical information, intent, and association with the relevant code are preserved. Correct outdated information rather than leaving it misleading or deleting the comment.
+- Preserve comments and documentation when moving or renaming code. If a documented artifact is removed or consolidated, preserve its relevant documentation at the appropriate surviving location. If no accurate destination exists, report the conflict and obtain explicit user authorization before discarding the existing comment or documentation block. Do not create misleading or orphaned documentation to satisfy this rule.
+- Treat tool directives, license notices, attribution, and machine-readable annotations inside comments as functional or legally significant content. Do not alter their semantics unintentionally.
+- Never remove existing comments merely to shorten code, reduce token usage, improve formatting, or satisfy a formatter. Do not introduce duplicated, detached, malformed, or incorrectly indented documentation blocks during edits. Correct duplicates introduced by your own changes; pre-existing blocks remain protected unless the user explicitly authorizes their removal.
+- Before editing, inspect the affected code and its existing comments. After editing, compare the actual changes against the pre-edit state, using available project review tools (such as Git diff when applicable). Verify that comments were retained, remain correctly attached, and still describe the resulting code. If an existing comment or documentation block was accidentally lost, restore and update it before completing the task. Preserve unrelated user changes.
+
 ---
 
 ### JavaScript (JS) Specifications
@@ -89,6 +98,12 @@ missing JSDoc is a bug that propagates silently. There is no "too simple to docu
 - Promises declare the resolution type: `{Promise<User>}` — never `{Promise}`.
 - Prefer a union over `any`: `{string | number}` beats `{any}`.
 - If you change a parameter, you change the JSDoc **in the same edit**. Drift is a bug.
+- **Existing JSDoc Preservation:** NEVER discard an existing JSDoc block when modifying its associated code. Update the original block in place whenever possible. Preserve its still-valid descriptions, examples, warnings, references, and project-specific metadata. Do not replace a detailed block with a shorter version that loses valid information.
+- **Bidirectional Synchronization:** Every source-code change MUST trigger a review of the affected JSDoc, including related declarations, typedefs, callbacks, and references in other project files when applicable. Conversely, any JSDoc correction MUST be checked against the actual code and its intended contract. Do not change unrelated runtime behavior merely to make it match stale documentation.
+- **Tag and Value Integrity:** Verify every applicable tag and its complete value against the current implementation, not just whether the tag exists. Review parameter and property names, types, optionality, default values, return types, promise resolution types, thrown error types and conditions, generic parameters and constraints, callback signatures, examples, and symbol references.
+- Add missing tags, correct inaccurate tag values, and replace or remove obsolete individual tags when the corresponding code contract changes. Removing an obsolete tag is an allowed documentation update; deleting its containing JSDoc block is not. Never invent tags, values, behavior, or types to satisfy coverage requirements.
+- Preserve valid custom tags and tool-specific metadata, even when they are not listed in this protocol. Update affected `@typedef`, `@property`, `@callback`, `@template`, `@type`, `@param`, `@returns`, `@throws`, `@example`, `@see`, and `{@link}` references, as applicable, according to the project's documentation conventions.
+- Documentation synchronization is part of the code change itself, not an optional follow-up. A change with stale or lost documentation is incomplete.
 
 ---
 
@@ -324,7 +339,7 @@ The JSDoc and the `throw` statements are two halves of the same contract:
 
 #### 8. PRE-OUTPUT SELF-CHECK (MANDATORY — do not skip)
 
-Before you finish ANY response that contains JavaScript, re-read your own code and confirm:
+Before you finish ANY response that contains JavaScript or complete ANY JavaScript source-file edit, re-read the resulting code and confirm:
 
 1. [ ] Every function/method/class has a JSDoc block.
 2. [ ] Every `@param` matches the real parameter name and type.
@@ -333,8 +348,12 @@ Before you finish ANY response that contains JavaScript, re-read your own code a
 5. [ ] Every object shape is a `@typedef` (no `{Object}`).
 6. [ ] Every `{@link}` points to a real symbol.
 7. [ ] No `any`, no `{Array}`, no `{Function}`.
+8. [ ] Every existing comment and JSDoc block affected by the edit has been preserved or accurately relocated, unless its removal was explicitly authorized by the user.
+9. [ ] Every affected JSDoc tag and value matches the final code, including types, names, defaults, optionality, error conditions, and generic constraints. Related typedefs, callbacks, and references remain synchronized.
+10. [ ] No documentation block was accidentally duplicated, truncated, detached, misplaced, malformed, or stripped of valid information.
+11. [ ] The actual file changes have been reviewed against the pre-edit state, and relevant project-provided validation tools have been used when available and applicable (e.g., linting, type checking, tests, or documentation validation).
 
-If any box is unchecked, fix it before responding. An unchecked box is a failed response.
+If any box is unchecked, fix it before responding whenever possible. An unchecked box is a failed response unless an external limitation or an explicit authorization requirement prevents completion; in that case, report the specific blocker and do not claim successful validation.
 
 ---
 
