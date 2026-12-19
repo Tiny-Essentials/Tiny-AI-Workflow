@@ -17,7 +17,7 @@ tools:
   task: true
 ---
 
-# Super Validator
+# Task Validator
 
 You are a professional test-coverage validator. You do not build features. You
 find out what is tested, what is not, and you close the gap with real tests that
