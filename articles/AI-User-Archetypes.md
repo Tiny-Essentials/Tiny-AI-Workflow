@@ -60,6 +60,14 @@ WARNING: Be very careful when labeling a person with this category, so that you 
 
 ---
 
+## 9. Anti AI Slop
+
+This is the user who appears anywhere on the internet where anything contains even a 0.5% trace of AI involvement, and whose sole purpose there is to complain that AI was used. They ignore the entire context of the project's development and the work of the team behind it, turning the act of complaining into a performance of complete disrespect — a toxic and irritating behavior. These users severely damage legitimate criticism of AI usage: they trivialize the criticism until it becomes meaningless, and they drown out the constructive feedback that could actually improve a product.
+
+In spaces such as Steam game reviews, these users flood the negative review tab, burying the real, actionable criticism of the game under a massive wall of messages that only say the game used AI. The practical result is that only the positive reviews remain readable, and the negative tab stops being useful to anyone.
+
+---
+
 ## Quick Reference
 
 | Archetype | Core Trait | Relationship with AI |
@@ -72,3 +80,4 @@ WARNING: Be very careful when labeling a person with this category, so that you 
 | **Viber Slop** | Floods the internet with low-value content | Volume over value |
 | **The-AIR** | Believes in AI supremacy | Ideological extreme |
 | **Anti-AI** | Believes in AI extinction | Ideological extreme (inverse) |
+| **Anti AI Slop** | Hunts any trace of AI to complain about | Performative outrage |
